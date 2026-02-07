@@ -1,0 +1,53 @@
+# Relational RL Configuration
+
+# Environment Configuration
+env:
+  num_nodes: 10
+  edge_probability: 0.3
+  node_feature_dim: 3
+  max_steps: 100
+  reward_type: "density"  # Options: density, clustering, connectivity
+  action_space_type: "edge_modification"  # Options: edge_modification, node_selection
+
+# Agent Configuration
+agent:
+  type: "dqn"  # Options: dqn, policy_gradient, actor_critic
+  learning_rate: 0.001
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_end: 0.01
+  epsilon_decay: 1000
+  buffer_size: 10000
+  batch_size: 32
+  target_update_freq: 100
+
+# Model Configuration
+model:
+  hidden_dim: 64
+  num_layers: 3
+  dropout: 0.1
+  use_attention: false
+
+# Training Configuration
+training:
+  num_episodes: 1000
+  eval_freq: 100
+  save_freq: 500
+  seed: 42
+
+# Evaluation Configuration
+evaluation:
+  num_episodes: 100
+  num_runs: 3
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_freq: 50
+
+# Device Configuration
+device:
+  auto_detect: true
+  force_cpu: false
+  force_cuda: false
+  force_mps: false

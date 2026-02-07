@@ -1,0 +1,53 @@
+# Relational RL Configuration - Graph Attention Networks
+
+# Environment Configuration
+env:
+  num_nodes: 15
+  edge_probability: 0.4
+  node_feature_dim: 5
+  max_steps: 150
+  reward_type: "clustering"  # Focus on clustering coefficient
+  action_space_type: "edge_modification"
+
+# Agent Configuration
+agent:
+  type: "actor_critic"  # Use actor-critic for better stability
+  learning_rate: 0.0005
+  gamma: 0.95
+  epsilon_start: 0.9
+  epsilon_end: 0.05
+  epsilon_decay: 2000
+  buffer_size: 20000
+  batch_size: 64
+  target_update_freq: 200
+
+# Model Configuration
+model:
+  hidden_dim: 128
+  num_layers: 4
+  dropout: 0.2
+  use_attention: true  # Enable graph attention
+
+# Training Configuration
+training:
+  num_episodes: 2000
+  eval_freq: 200
+  save_freq: 1000
+  seed: 42
+
+# Evaluation Configuration
+evaluation:
+  num_episodes: 200
+  num_runs: 5
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_freq: 100
+
+# Device Configuration
+device:
+  auto_detect: true
+  force_cpu: false
+  force_cuda: false
+  force_mps: false
